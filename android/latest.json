@@ -1,7 +1,7 @@
 {
-  "version": "1.5",
-  "versionCode": 6,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.5/CozyTime.apk",
-  "sha256": "7b995713bc3eb916846c938dea2dfc25acacdd3202c1b2c5cc66b9deb63a69f7",
-  "notes": "Popravek: klik na ikono telefona (daljinec) ne zapre več aplikacije."
+  "version": "1.6",
+  "versionCode": 7,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.6/CozyTime.apk",
+  "sha256": "67f96be2d9b0240a50c172954debefd376e75251793d2bda450741ed226c480b",
+  "notes": "Novo: predvajanje na Samsung in drugih pametnih TV-jih brez Chromecasta (DLNA), s podnapisi."
 }

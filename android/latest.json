@@ -1,7 +1,7 @@
 {
-  "version": "1.6",
-  "versionCode": 7,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.6/CozyTime.apk",
-  "sha256": "67f96be2d9b0240a50c172954debefd376e75251793d2bda450741ed226c480b",
-  "notes": "Novo: predvajanje na Samsung in drugih pametnih TV-jih brez Chromecasta (DLNA), s podnapisi."
+  "version": "1.7",
+  "versionCode": 8,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.7/CozyTime.apk",
+  "sha256": "b7318a09746ced7f3b5da4225ebf2a96f6a5ac260e09bd0e3ea550b4a1782e8b",
+  "notes": "Boljše iskanje Samsung in drugih DLNA TV-jev; vpis IP deluje tudi za DLNA."
 }

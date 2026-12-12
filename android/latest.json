@@ -1,7 +1,7 @@
 {
-  "version": "1.3",
-  "versionCode": 4,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.3/CozyTime.apk",
-  "sha256": "e8bfa4431bcbe77868087b82dfd0a8d0411bdf226fb9078ade10f35f1c6fb771",
-  "notes": "Popravki: sličice in predogled pri AVI, vgrajeni podnapisi, uskladitev z govorom in preskok uvoda zdaj delujejo na telefonu. Glava začetnega zaslona se ne lomi več."
+  "version": "1.4",
+  "versionCode": 5,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.4/CozyTime.apk",
+  "sha256": "d15d0ac33715d5a126855f56abef50b62ffa4096b28e882db00fb3060ad02126",
+  "notes": "Daljinec: z iPhonom ali drugim telefonom v istem Wi-Fi upravljaš predvajanje (ikona telefona zgoraj → QR koda)."
 }

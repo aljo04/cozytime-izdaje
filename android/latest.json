@@ -1,0 +1,7 @@
+{
+  "version": "1.2",
+  "versionCode": 3,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.2/CozyTime.apk",
+  "sha256": "969a248f883115e90ccb066fbd20cff75869ac84d0227e590ebd4321bdd5f6e9",
+  "notes": "Serije (naslednja epizoda, preskok uvoda), vgrajeni podnapisi in izbira zvoka, podnapisi z OpenSubtitles, uskladitev z govorom, videz podnapisov, sličice, samodejne posodobitve."
+}

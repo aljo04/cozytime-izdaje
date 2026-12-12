@@ -1,7 +1,7 @@
 {
-  "version": "1.4",
-  "versionCode": 5,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.4/CozyTime.apk",
-  "sha256": "d15d0ac33715d5a126855f56abef50b62ffa4096b28e882db00fb3060ad02126",
-  "notes": "Daljinec: z iPhonom ali drugim telefonom v istem Wi-Fi upravljaš predvajanje (ikona telefona zgoraj → QR koda)."
+  "version": "1.5",
+  "versionCode": 6,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.5/CozyTime.apk",
+  "sha256": "7b995713bc3eb916846c938dea2dfc25acacdd3202c1b2c5cc66b9deb63a69f7",
+  "notes": "Popravek: klik na ikono telefona (daljinec) ne zapre več aplikacije."
 }

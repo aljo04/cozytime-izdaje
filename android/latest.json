@@ -1,7 +1,7 @@
 {
-  "version": "1.8",
-  "versionCode": 9,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.8/CozyTime.apk",
-  "sha256": "d52d6444b236fb4f056b0bf268e0c3b5c57e97f91e44e22fedbe5990e8cd0375",
-  "notes": "4K in 10-bit (x265) filmi gredo na Chromecast z Google TV brez pretvorbe; če TV filma ne sprejme, ga CozyTime sam začne pretvarjati; po prekinitvi med gledanjem nadaljuje sam; podpora za AV1, MPG, RealVideo, Theora."
+  "version": "1.9",
+  "versionCode": 10,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.9/CozyTime.apk",
+  "sha256": "32a09564fb317367776dc417f6663a55294435a5c113c4efb7c8b47f2b6dd596",
+  "notes": "Novo okno za podnapise: najboljši s spleta z enim dotikom, izbira jezika (slovenski, hrvaški, srbski, bosanski, angleški) in iskanje podnapisov po celem telefonu."
 }

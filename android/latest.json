@@ -1,7 +1,7 @@
 {
-  "version": "1.12",
-  "versionCode": 13,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.12/CozyTime.apk",
-  "sha256": "230908fd300a8a17065f3290da3cdc8c479e13e5653df0c4f0f27734cad68746",
-  "notes": "Seznam filmov in okno za predvajanje pokažeta vgrajene podnapise v filmu; izbereš jih lahko že pred začetkom."
+  "version": "1.13",
+  "versionCode": 14,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.13/CozyTime.apk",
+  "sha256": "5f4104f670ac221625fd9ab852539e5622c2d558e791d2058da855eb03f844dc",
+  "notes": "Podnapisi s spleta brez računa (podnapisi.net), SubDL po želji. Lepša slika pri pretvorbi: telefon sam izmeri, kaj zmore."
 }

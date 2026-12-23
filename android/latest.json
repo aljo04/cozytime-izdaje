@@ -1,7 +1,7 @@
 {
-  "version": "1.7",
-  "versionCode": 8,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.7/CozyTime.apk",
-  "sha256": "b7318a09746ced7f3b5da4225ebf2a96f6a5ac260e09bd0e3ea550b4a1782e8b",
-  "notes": "Boljše iskanje Samsung in drugih DLNA TV-jev; vpis IP deluje tudi za DLNA."
+  "version": "1.8",
+  "versionCode": 9,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.8/CozyTime.apk",
+  "sha256": "d52d6444b236fb4f056b0bf268e0c3b5c57e97f91e44e22fedbe5990e8cd0375",
+  "notes": "4K in 10-bit (x265) filmi gredo na Chromecast z Google TV brez pretvorbe; če TV filma ne sprejme, ga CozyTime sam začne pretvarjati; po prekinitvi med gledanjem nadaljuje sam; podpora za AV1, MPG, RealVideo, Theora."
 }

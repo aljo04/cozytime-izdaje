@@ -1,7 +1,7 @@
 {
-  "version": "1.14",
-  "versionCode": 15,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.14/CozyTime.apk",
-  "sha256": "db1a19aa45b480e44954391da57bd3cab546ee55d63ce20e0dce0ffec0cf0f52",
-  "notes": "Podnapisi s spleta prek SubDL (brezplačen ključ, navodila v oknu Podnapisi). podnapisi.net ne obstaja več."
+  "version": "1.15",
+  "versionCode": 16,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.15/CozyTime.apk",
+  "sha256": "6094350d2fe8bb9c46f8cef2e1ee0fd22663f4597b99d1f3ba821cff78f03638",
+  "notes": "Na seznamu vidiš, ali je film pripravljen. Novo: »Preizkusi na TV-ju« in »Pripravi vnaprej« (tudi ponoči na polnilcu)."
 }

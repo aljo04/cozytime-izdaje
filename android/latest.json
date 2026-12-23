@@ -1,7 +1,7 @@
 {
-  "version": "1.10",
-  "versionCode": 11,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.10/CozyTime.apk",
-  "sha256": "c76a337d97d17adfb9f9daa3672927646a231eeddc5c19244abf454a99d53b3a",
-  "notes": "Ob napaki lahko pošlješ dnevnik (gumb »Pošlji dnevnik«); če TV filma ne sprejme, CozyTime vedno sam poskusi s pretvorbo."
+  "version": "1.11",
+  "versionCode": 12,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.11/CozyTime.apk",
+  "sha256": "e12da76344e4ad65e378ab886d6d435de3b657d9b154549b714af764b87bf3c3",
+  "notes": "Če TV film začne in ga takoj ustavi (npr. MP4 s 5.1 zvokom), CozyTime sam preklopi na varen način in si to zapomni."
 }

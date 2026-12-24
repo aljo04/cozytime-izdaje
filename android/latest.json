@@ -1,7 +1,7 @@
 {
-  "version": "1.16",
-  "versionCode": 17,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.16/CozyTime.apk",
-  "sha256": "89df1ceff6b7b5023dda411846c968c070ce915ea8272f352e39278a530da080",
-  "notes": "Novo na telefonu: novi filmi se pokažejo sami na vrhu, z veliko sličico, lepim naslovom in oznako, ali so pripravljeni."
+  "version": "1.17",
+  "versionCode": 18,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.17/CozyTime.apk",
+  "sha256": "ba1181bf0779c64420f0c601b90994dea3d3ef14020e0dd4fb942c8238bae9ab",
+  "notes": "Glasnost TV-ja ne skoči več nazaj na 100 %. Dodani španski podnapisi."
 }

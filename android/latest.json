@@ -1,7 +1,7 @@
 {
-  "version": "1.15",
-  "versionCode": 16,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.15/CozyTime.apk",
-  "sha256": "6094350d2fe8bb9c46f8cef2e1ee0fd22663f4597b99d1f3ba821cff78f03638",
-  "notes": "Na seznamu vidiš, ali je film pripravljen. Novo: »Preizkusi na TV-ju« in »Pripravi vnaprej« (tudi ponoči na polnilcu)."
+  "version": "1.16",
+  "versionCode": 17,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.16/CozyTime.apk",
+  "sha256": "89df1ceff6b7b5023dda411846c968c070ce915ea8272f352e39278a530da080",
+  "notes": "Novo na telefonu: novi filmi se pokažejo sami na vrhu, z veliko sličico, lepim naslovom in oznako, ali so pripravljeni."
 }

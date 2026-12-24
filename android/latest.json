@@ -1,7 +1,7 @@
 {
-  "version": "1.17",
-  "versionCode": 18,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.17/CozyTime.apk",
-  "sha256": "ba1181bf0779c64420f0c601b90994dea3d3ef14020e0dd4fb942c8238bae9ab",
-  "notes": "Glasnost TV-ja ne skoči več nazaj na 100 %. Dodani španski podnapisi."
+  "version": "1.18",
+  "versionCode": 19,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.18/CozyTime.apk",
+  "sha256": "03fcf67841456da31c11e5246ff9d2c871967dbc4f1146027f2ad4230060b9e5",
+  "notes": "Razdelek »Nazadnje dodano« in seznam po datumu dodajanja. Pravi plakati in opisi filmov (brezplačni TMDB ključ). Pregled serije s kljukicami in »Nadaljuj«. Sprostitev prostora."
 }

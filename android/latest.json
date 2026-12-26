@@ -1,7 +1,7 @@
 {
-  "version": "1.19",
-  "versionCode": 20,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.19/CozyTime.apk",
-  "sha256": "bd222b8c7653be5c7fc670cc82ddec24429f0a02b582adf9a8df99d7cffbe8bb",
-  "notes": "4K HDR filmi (npr. HEVC 10-bit) pri pretvorbi ne dajo več črnega zaslona: HDR se pretvori v navadno sliko. Privzeto angleški zvok namesto prve sledi."
+  "version": "1.20",
+  "versionCode": 21,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.20/CozyTime.apk",
+  "sha256": "68b0ecf814678fe4d8cc26762639389e82aaf4e5f8708e31b62dce105f6fec5d",
+  "notes": "Filmi HEVC/x265 na navadnem Chromecastu ne dajo več črne slike: telefon jih pretvori. Manj porabe baterije (posebej med pavzo)."
 }

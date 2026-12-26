@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-VERSION = 1
+VERSION = 2
 UA = "CozyTime-katalog/1.0 (Android film app; catalog builder on GitHub Actions) python-urllib"
 NOW = time.gmtime()
 YEAR = NOW.tm_year
@@ -25,6 +25,10 @@ SERIES_TYPES = ["Q5398426", "Q1259759", "Q581714", "Q526877"]
 INDIAN_LANGS = {"1568", "5885", "8097", "36236", "33673", "9610", "1571", "58635", "5137"}
 PROPS = [("genres", "P136", 6), ("dirs", "P57", 4), ("writers", "P58", 4), ("cast", "P161", 20),
          ("series", "P179", 3), ("countries", "P495", 4), ("langs", "P364", 3)]
+# dodatno za natančnejšo podobnost: tema, predloga, kraj in obdobje dogajanja, skladatelj, snemalec
+PROPS2 = [("subjects", "P921", 6), ("basedon", "P144", 3), ("places", "P840", 4), ("periods", "P2408", 3),
+          ("composers", "P86", 2), ("dops", "P344", 2)]
+EXTRA = ["mc", "rt", "wins", "noms", "bestpic", "fest", "dur"]
 
 
 def log(*a):
@@ -143,7 +147,7 @@ def add_props(cat, qs):
         rows = sparql("SELECT ?f (GROUP_CONCAT(DISTINCT STRAFTER(STR(?v), \"entity/Q\"); separator=\",\") AS ?vs) WHERE { VALUES ?f { %s } ?f wdt:%s ?v . } GROUP BY ?f" % (vals, prop))
         return name, cap, rows
 
-    jobs = [(n, p, c, part) for (n, p, c) in PROPS for part in chunks(qs, 300)]
+    jobs = [(n, p, c, part) for (n, p, c) in PROPS + PROPS2 for part in chunks(qs, 300)]
     with ThreadPoolExecutor(2) as ex:
         for name, cap, rows in ex.map(run, jobs):
             if rows is None:
@@ -168,7 +172,88 @@ def add_props(cat, qs):
                     cat[q]["slw"] = v(r, "slw")
                     sl = v(r, "slw") or v(r, "sl")
                     cat[q]["sl"] = re.sub(r"\s*\((\d{4} )?(film|nanizanka|serija|TV-serija|televizijska serija)\)$", "", sl)
+    add_scores(cat, qs)
     log("podrobnosti za", len(qs))
+
+
+def add_scores(cat, qs):
+    """Ocene kritikov (Metacritic, Rotten Tomatoes), oskarji in festivali, dolžina."""
+    def reviews(part):
+        vals = " ".join("wd:Q" + q for q in part)
+        return sparql("""SELECT ?f ?src ?sc ?m WHERE { VALUES ?f { %s } VALUES ?src { wd:Q150248 wd:Q105584 }
+  ?f p:P444 ?st . ?st ps:P444 ?sc; pq:P447 ?src . OPTIONAL { ?st pq:P459 ?m } }""" % vals)
+
+    def awards(part):
+        vals = " ".join("wd:Q" + q for q in part)
+        return sparql("""SELECT ?f (COUNT(DISTINCT ?w) AS ?wins) (MAX(?bp) AS ?best) WHERE { VALUES ?f { %s }
+  ?f p:P166 ?st . ?st ps:P166 ?w . ?w wdt:P31 wd:Q19020 . BIND(IF(?w = wd:Q102427, 1, 0) AS ?bp) } GROUP BY ?f""" % vals)
+
+    def noms(part):
+        vals = " ".join("wd:Q" + q for q in part)
+        return sparql("""SELECT ?f (COUNT(DISTINCT ?w) AS ?n) WHERE { VALUES ?f { %s }
+  ?f wdt:P1411 ?w . ?w wdt:P31 wd:Q19020 } GROUP BY ?f""" % vals)
+
+    def fest(part):
+        vals = " ".join("wd:Q" + q for q in part)
+        return sparql("""SELECT DISTINCT ?f WHERE { VALUES ?f { %s } VALUES ?w { wd:Q179808 wd:Q209459 wd:Q154590 wd:Q1011547 wd:Q1027904 wd:Q103360 }
+  ?f wdt:P166 ?w }""" % vals)
+
+    def dur(part):
+        vals = " ".join("wd:Q" + q for q in part)
+        return sparql("""SELECT ?f (MAX(?a) AS ?amt) (SAMPLE(?u) AS ?unit) WHERE { VALUES ?f { %s }
+  ?f p:P2047/psv:P2047 ?v . ?v wikibase:quantityAmount ?a; wikibase:quantityUnit ?u } GROUP BY ?f""" % vals)
+
+    parts = list(chunks(qs, 300))
+    with ThreadPoolExecutor(2) as ex:
+        for rows in ex.map(reviews, parts):
+            for row in rows or []:
+                q = qnum(v(row, "f"))
+                if q not in cat:
+                    continue
+                src, sc, m = qnum(v(row, "src")), v(row, "sc"), qnum(v(row, "m"))
+                mt = re.match(r"^\s*(\d+(?:\.\d+)?)\s*(%|/\s*100)?", sc)
+                if not mt:
+                    continue
+                val = int(round(float(mt.group(1))))
+                if val > 100:
+                    continue
+                if src == "150248":
+                    cat[q]["mc"] = str(val)
+                elif src == "105584":
+                    # Tomatometer (kritiki) ima prednost pred oceno publike
+                    if m == "108403393" or "rt" not in cat[q] or cat[q].get("rtm") != "1":
+                        if m == "108403393" or m == "":
+                            cat[q]["rt"] = str(val)
+                            cat[q]["rtm"] = "1" if m == "108403393" else cat[q].get("rtm", "0")
+        for rows in ex.map(awards, parts):
+            for row in rows or []:
+                q = qnum(v(row, "f"))
+                if q in cat:
+                    cat[q]["wins"] = v(row, "wins")
+                    cat[q]["bestpic"] = "1" if v(row, "best") in ("1", "1.0") else ""
+        for rows in ex.map(noms, parts):
+            for row in rows or []:
+                q = qnum(v(row, "f"))
+                if q in cat:
+                    cat[q]["noms"] = v(row, "n")
+        for rows in ex.map(fest, parts):
+            for row in rows or []:
+                q = qnum(v(row, "f"))
+                if q in cat:
+                    cat[q]["fest"] = "1"
+        for rows in ex.map(dur, parts):
+            for row in rows or []:
+                q = qnum(v(row, "f"))
+                if q not in cat:
+                    continue
+                try:
+                    a = float(v(row, "amt"))
+                except ValueError:
+                    continue
+                u = qnum(v(row, "unit"))
+                mins = a / 60 if u == "11574" else a * 60 if u == "25235" else a
+                if 20 <= mins <= 600:
+                    cat[q]["dur"] = str(int(round(mins)))
 
 
 def indian(x):
@@ -306,7 +391,8 @@ def trending(cat):
 
 # ---------- zapis ----------
 
-FIELDS = ["q", "tv", "imdb", "year", "links", "en", "sl", "genres", "dirs", "writers", "cast", "series", "countries", "langs", "poster"]
+FIELDS = ["q", "tv", "imdb", "year", "links", "en", "sl", "genres", "dirs", "writers", "cast", "series", "countries", "langs", "poster"] \
+    + [n for n, _, _ in PROPS2] + EXTRA
 
 
 def clean(s):
@@ -321,6 +407,10 @@ def write_catalog(cat):
             for name, _, _ in PROPS:
                 row.insert(len(row), ",".join(x.get(name, [])))
             row.append(x.get("poster", ""))
+            for name, _, _ in PROPS2:
+                row.append(",".join(x.get(name, [])))
+            for name in EXTRA:
+                row.append(x.get(name, ""))
             f.write("\t".join(row) + "\n")
     with gzip.open(os.path.join(OUT, "opisi.tsv.gz"), "wt", encoding="utf-8", compresslevel=9) as f:
         for q, x in sorted(cat.items(), key=lambda kv: int(kv[0])):
@@ -340,6 +430,13 @@ def read_catalog():
             for i, (name, _, _) in enumerate(PROPS):
                 x[name] = [y for y in c[7 + i].split(",") if y]
             x["poster"] = c[7 + len(PROPS)]
+            k = 8 + len(PROPS)
+            for i, (name, _, _) in enumerate(PROPS2):
+                x[name] = [y for y in c[k + i].split(",") if y] if len(c) > k + i else []
+            k += len(PROPS2)
+            for i, name in enumerate(EXTRA):
+                if len(c) > k + i and c[k + i]:
+                    x[name] = c[k + i]
             cat[c[0]] = x
     op = os.path.join(OUT, "opisi.tsv.gz")
     if os.path.exists(op):
@@ -350,6 +447,28 @@ def read_catalog():
                     cat[c[0]]["ov"] = c[1]
                     cat[c[0]]["ovsl"] = c[2] == "1"
     return cat
+
+
+def people(cat):
+    """Imena režiserjev (za »Več od režiserja«)."""
+    ids = sorted({d for x in cat.values() for d in x.get("dirs", [])}, key=int)
+
+    def run(part):
+        vals = " ".join("wd:Q" + q for q in part)
+        return sparql("""SELECT ?p (SAMPLE(?sl) AS ?s) (SAMPLE(?en) AS ?e) WHERE { VALUES ?p { %s }
+  OPTIONAL { ?p rdfs:label ?sl FILTER(LANG(?sl) = "sl") } OPTIONAL { ?p rdfs:label ?en FILTER(LANG(?en) = "en") } } GROUP BY ?p""" % vals)
+
+    out = {}
+    with ThreadPoolExecutor(2) as ex:
+        for rows in ex.map(run, list(chunks(ids, 400))):
+            for row in rows or []:
+                name = v(row, "s") or v(row, "e")
+                if name:
+                    out[qnum(v(row, "p"))] = name
+    with gzip.open(os.path.join(OUT, "ljudje.tsv.gz"), "wt", encoding="utf-8", compresslevel=9) as f:
+        for q in sorted(out, key=int):
+            f.write("%s\t%s\n" % (q, clean(out[q])))
+    log("imena režiserjev:", len(out))
 
 
 def main():
@@ -372,6 +491,7 @@ def main():
         log("izločenih indijskih:", before - len(cat))
         describe(cat, list(cat))
         info["catalogAt"] = time.time()
+        people(cat)
     svet = trending(cat)
     for q in [q for q, x in cat.items() if indian(x)]:
         del cat[q]
@@ -391,6 +511,11 @@ def main():
     nf = [x for x in cat.values() if not x["tv"]]
     log("filmi s plakatom: %d / %d, z opisom: %d, s slovenskim opisom: %d" % (sum(1 for x in nf if x.get("poster")), len(nf),
         sum(1 for x in nf if x.get("ov")), sum(1 for x in nf if x.get("ovsl"))))
+    log("z Metacritic: %d, z Rotten Tomatoes: %d, z oskarjem: %d, z dolžino: %d, s temo: %d" % (sum(1 for x in nf if x.get("mc")), sum(1 for x in nf if x.get("rt")),
+        sum(1 for x in nf if x.get("wins")), sum(1 for x in nf if x.get("dur")), sum(1 for x in nf if x.get("subjects"))))
+    for t in ("Dune: Part Two", "Oppenheimer (film)", "Parasite (2019 film)", "The Godfather"):
+        x = next((x for x in cat.values() if x["en"] == t), None)
+        log("vzorec", t, json.dumps(x, ensure_ascii=False)[:700] if x else "NI V KATALOGU")
     for y in (1999, 2010, YEAR - 1):
         log("filmov leta", y, ":", sum(1 for x in nf if x["year"] == y))
 

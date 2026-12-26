@@ -1,8 +1,9 @@
 name: predlogi
+# Katalog filmov za predloge v aplikaciji (Wikidata + Wikipedija). Rezultat je na veji "podatki" (brez zgodovine).
 on:
   push:
-    branches: [claude/project-thread-mg2bba]
-    paths: ['orodja/**', '.github/workflows/predlogi.yml']
+    branches: [claude/project-thread-mg2bba, main]
+    paths: ['orodja/predlogi.py', '.github/workflows/predlogi.yml']
   schedule:
     - cron: '17 4 * * *'
   workflow_dispatch:
@@ -12,18 +13,22 @@ concurrency: predlogi
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+      - name: prejšnji podatki
+        run: |
+          mkdir -p data
+          if git fetch -q origin podatki; then git archive FETCH_HEAD | tar -x -C data; fi
+          ls -la data
       - name: katalog
+        run: python3 orodja/predlogi.py data 2>&1 | tee data/dnevnik.txt
+      - name: objavi
         run: |
-          mkdir -p android/predlogi
-          python3 orodja/predlogi.py android/predlogi 2>&1 | tee android/predlogi/dnevnik.txt
-      - name: shrani
-        run: |
+          cd data
+          git init -q -b podatki
           git config user.name "cozytime-predlogi"
           git config user.email "actions@users.noreply.github.com"
-          git add android/predlogi
-          git commit -m "predlogi: $(date -u +%F)" || exit 0
-          git pull --rebase -q || true
-          git push
+          git add -A
+          git commit -q -m "predlogi $(date -u +%FT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:podatki

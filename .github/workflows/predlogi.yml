@@ -25,7 +25,12 @@ jobs:
           ls -la data
       - name: katalog
         timeout-minutes: 140
-        run: python3 -u orodja/predlogi.py data 2>&1 | tee data/dnevnik.txt
+        run: |
+          # sproten dnevnik na veji "dnevnik" vsake 2 minuti (da se med pripravo vidi, kje je)
+          (mkdir -p /tmp/dn && cd /tmp/dn && git init -q -b dnevnik && git config user.name cozytime-predlogi && git config user.email actions@users.noreply.github.com
+           while sleep 120; do cp "$GITHUB_WORKSPACE/data/dnevnik.txt" . 2>/dev/null; git add -A; git commit -q -m dnevnik --allow-empty
+             git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:dnevnik || true; done) &
+          python3 -u orodja/predlogi.py data 2>&1 | tee data/dnevnik.txt
       - name: objavi
         if: always()
         run: |

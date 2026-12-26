@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-VERSION = 3
+VERSION = 4
 UA = "CozyTime-katalog/1.0 (Android film app; catalog builder on GitHub Actions) python-urllib"
 NOW = time.gmtime()
 YEAR = NOW.tm_year
@@ -59,11 +59,11 @@ SPARQL_LOCK = threading.Semaphore(4)  # WDQS dovoli 5 hkratnih poizvedb
 SP_N = [0, 0.0]
 
 
-def sparql(q):
+def sparql(q, tries=4):
     t = time.time()
     with SPARQL_LOCK:
         r = get("https://query.wikidata.org/sparql", data=urllib.parse.urlencode({"query": q, "format": "json"}).encode(),
-                accept="application/sparql-results+json")
+                accept="application/sparql-results+json", tries=tries)
     SP_N[0] += 1
     SP_N[1] += time.time() - t
     if SP_N[0] % 25 == 0:
@@ -84,15 +84,6 @@ def v(row, k):
 
 # ---------- 1. seznam naslovov ----------
 
-def ids_query(types, date_prop, y1, y2, min_links):
-    vals = " ".join("wd:" + t for t in types)
-    return """SELECT ?f (SAMPLE(?i) AS ?imdb) (MIN(YEAR(?d)) AS ?y) (SAMPLE(?en) AS ?e) (SAMPLE(?n) AS ?links) WHERE {
-  VALUES ?t { %s } ?f wdt:P31 ?t; wdt:P345 ?i; wdt:%s ?d; wikibase:sitelinks ?n .
-  FILTER(?n >= %d) FILTER(?d >= "%d-01-01T00:00:00Z"^^xsd:dateTime && ?d < "%d-01-01T00:00:00Z"^^xsd:dateTime)
-  ?a schema:about ?f; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?en .
-} GROUP BY ?f""" % (vals, date_prop, min_links, y1, y2 + 1)
-
-
 def min_links(y, tv):
     # novejši naslovi imajo manj člankov v drugih jezikih
     age = YEAR - y
@@ -104,32 +95,51 @@ def min_links(y, tv):
 
 
 def collect_ids(cat):
-    jobs = []
-    for y in range(1920, YEAR + 1):
-        jobs.append((False, y, y))
-    for y in range(1950, YEAR + 1, 2):
-        jobs.append((True, y, min(YEAR, y + 1)))
-
-    def run(j):
-        tv, y1, y2 = j
-        q = ids_query(SERIES_TYPES if tv else FILM_TYPES, "P580" if tv else "P577", y1, y2, min_links(y2, tv))
-        return j, sparql(q)
-
-    with ThreadPoolExecutor(4) as ex:
-        for (tv, y1, y2), rows in ex.map(run, jobs):
+    """1) preprosta poizvedba: vsi filmi/serije z vsaj 2 Wikipedijama (brez datuma in brez povezav – hitra),
+    2) IMDb, leto in angleški naslov po 400 naenkrat (VALUES – hitro), 3) prag člankov glede na starost."""
+    cand = {}
+    for tv, types in ((False, FILM_TYPES), (True, SERIES_TYPES)):
+        for t in types:
+            t0 = time.time()
+            rows = None
+            for lim in (2, 5, 9):
+                rows = sparql("SELECT ?f ?n WHERE { ?f wdt:P31 wd:%s; wikibase:sitelinks ?n . FILTER(?n >= %d) }" % (t, lim), tries=2)
+                if rows is not None:
+                    break
             if rows is None:
-                log("NI ODGOVORA za", "serije" if tv else "filme", y1, y2)
+                log("NI ODGOVORA za vrsto", t)
+                continue
+            for r in rows:
+                q = qnum(v(r, "f"))
+                if q.isdigit():
+                    cand[q] = (tv or cand.get(q, (False, 0))[0], int(v(r, "n") or 0))
+            log("vrsta", t, len(rows), "v %.0f s" % (time.time() - t0))
+    log("kandidatov:", len(cand))
+
+    def run(part):
+        vals = " ".join("wd:Q" + q for q in part)
+        return sparql("""SELECT ?f (SAMPLE(?i) AS ?imdb) (MIN(YEAR(?d)) AS ?y) (SAMPLE(?en) AS ?e) WHERE { VALUES ?f { %s }
+  ?f wdt:P345 ?i . ?a schema:about ?f; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?en .
+  OPTIONAL { ?f wdt:P577|wdt:P580 ?d } } GROUP BY ?f""" % vals, tries=4)
+
+    miss = 0
+    with ThreadPoolExecutor(4) as ex:
+        for rows in ex.map(run, list(chunks(list(cand), 400))):
+            if rows is None:
+                miss += 1
                 continue
             for r in rows:
                 q = qnum(v(r, "f"))
                 imdb = v(r, "imdb")
-                if not imdb.startswith("tt"):
+                if q not in cand or not imdb.startswith("tt"):
                     continue
                 y = int(float(v(r, "y") or 0))
-                if q in cat:
-                    cat[q]["year"] = min(cat[q]["year"], y) if y else cat[q]["year"]
+                tv, n = cand[q]
+                if not y or y < 1920 or y > YEAR + 1 or n < min_links(y, tv):
                     continue
-                cat[q] = {"q": q, "tv": tv, "imdb": imdb[2:], "year": y, "en": v(r, "e"), "links": int(v(r, "links") or 0)}
+                cat[q] = {"q": q, "tv": tv, "imdb": imdb[2:], "year": y, "en": v(r, "e"), "links": n}
+    if miss:
+        log("NI ODGOVORA za", miss, "skupin po 400")
     log("naslovov:", len(cat), "filmov", sum(1 for x in cat.values() if not x["tv"]), "serij", sum(1 for x in cat.values() if x["tv"]))
 
 

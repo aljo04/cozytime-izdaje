@@ -14,11 +14,23 @@ from concurrent.futures import ThreadPoolExecutor
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-VERSION = 4
+VERSION = 5
 UA = "CozyTime-katalog/1.0 (Android film app; catalog builder on GitHub Actions) python-urllib"
 NOW = time.gmtime()
 YEAR = NOW.tm_year
 T0 = time.time()
+# GitHub ustavi korak po 140 min: po tem času ne pošiljamo novih poizvedb, zapišemo, kar imamo, naslednji zagon nadaljuje
+BUDGET_END = T0 + float(os.environ.get("PRORACUN_MIN", "115")) * 60
+OVER = [False]
+
+
+def over_budget():
+    if time.time() > BUDGET_END:
+        if not OVER[0]:
+            log("ČAS JE POTEKEL – zapišem, kar imam; naslednji zagon nadaljuje")
+        OVER[0] = True
+    return OVER[0]
+
 
 FILM_TYPES = ["Q11424", "Q24869", "Q202866", "Q29168811", "Q93204"]
 SERIES_TYPES = ["Q5398426", "Q1259759", "Q581714", "Q526877"]
@@ -28,7 +40,7 @@ PROPS = [("genres", "P136", 6), ("dirs", "P57", 4), ("writers", "P58", 4), ("cas
 # dodatno za natančnejšo podobnost: tema, predloga, kraj in obdobje dogajanja, skladatelj, snemalec
 PROPS2 = [("subjects", "P921", 6), ("basedon", "P144", 3), ("places", "P840", 4), ("periods", "P2408", 3),
           ("composers", "P86", 2), ("dops", "P344", 2)]
-EXTRA = ["mc", "rt", "wins", "noms", "bestpic", "fest", "dur"]
+EXTRA = ["mc", "rt", "wins", "noms", "bestpic", "fest", "dur", "slw"]
 
 
 def log(*a):
@@ -242,9 +254,11 @@ def add_props(cat, qs):
     done = [0]
 
     def run(part):
+        if over_budget():
+            return {}
         return entities(part, "claims|labels|sitelinks", {"languages": "sl", "sitefilter": "slwiki"})
 
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(2) as ex:
         for ents in ex.map(run, list(chunks(qs, 50))):
             for qq, e in ents.items():
                 q = qq.lstrip("Q")
@@ -268,12 +282,12 @@ def clean_thumb(u):
     return u[len(p):] if u.startswith(p) else ""
 
 
-def wiki_batch(host, titles, images):
-    params = {"action": "query", "format": "json", "formatversion": "2", "redirects": "1", "titles": "|".join(titles),
-              "prop": "extracts" + ("|pageimages" if images else ""), "exintro": "1", "explaintext": "1", "exsentences": "3", "exlimit": "20"}
-    if images:
-        params.update({"piprop": "thumbnail", "pilicense": "any", "pithumbsize": "330", "pilimit": "50"})
-    r = get("https://%s/w/api.php?%s" % (host, urllib.parse.urlencode(params)))
+def wiki_query(host, titles, params):
+    if over_budget():
+        return {}
+    p = {"action": "query", "format": "json", "formatversion": "2", "redirects": "1", "titles": "|".join(titles)}
+    p.update(params)
+    r = get("https://%s/w/api.php?%s" % (host, urllib.parse.urlencode(p)))
     if not r or "query" not in r:
         return {}
     q = r["query"]
@@ -281,55 +295,50 @@ def wiki_batch(host, titles, images):
     for k in ("normalized", "redirects"):
         for x in q.get(k, []):
             back[x["to"]] = back.get(x["from"], x["from"])
-    out = {}
-    for p in q.get("pages", []):
-        t = p.get("title", "")
-        orig = back.get(t, t)
-        out[orig] = (p.get("extract", ""), clean_thumb(p.get("thumbnail", {}).get("source", "")) if images else "")
-    return out
+    return {back.get(pg.get("title", ""), pg.get("title", "")): pg for pg in q.get("pages", [])}
 
 
 def describe(cat, qs):
-    by_en = {}
-    for q in qs:
-        by_en.setdefault(cat[q]["en"], q)
-    titles = list(by_en)
+    """Plakati (50 naenkrat), nato angleški in slovenski opisi (20 naenkrat) – le za naslove, ki jih še nimajo."""
+    def by(field, want):
+        m = {}
+        for q in qs:
+            x = cat[q]
+            if want(x) and x.get(field):
+                m.setdefault(x[field], q)
+        return m
 
-    def run_en(part):
-        return wiki_batch("en.wikipedia.org", part, True)
-
+    need = by("en", lambda x: not x.get("poster"))
     n_img = 0
-    with ThreadPoolExecutor(4) as ex:
-        for res in ex.map(run_en, list(chunks(titles, 20))):
-            for t, (ext, img) in res.items():
-                q = by_en.get(t)
-                if not q:
-                    continue
-                x = cat[q]
-                if img:
-                    x["poster"] = img
-                    n_img += 1
-                x["ov"] = ext
-                x["ovsl"] = False
-    log("angleški opisi in plakati:", n_img, "plakatov od", len(titles))
-    by_sl = {}
-    for q in qs:
-        if cat[q].get("slw"):
-            by_sl.setdefault(cat[q]["slw"], q)
-
-    def run_sl(part):
-        return wiki_batch("sl.wikipedia.org", part, False)
-
-    n_sl = 0
     with ThreadPoolExecutor(3) as ex:
-        for res in ex.map(run_sl, list(chunks(list(by_sl), 20))):
-            for t, (ext, _) in res.items():
-                q = by_sl.get(t)
-                if q and len(ext) > 40:
-                    cat[q]["ov"] = ext
-                    cat[q]["ovsl"] = True
-                    n_sl += 1
-    log("slovenski opisi:", n_sl)
+        for res in ex.map(lambda part: wiki_query("en.wikipedia.org", part, {"prop": "pageimages", "piprop": "thumbnail", "pilicense": "any",
+                                                                             "pithumbsize": "330", "pilimit": "50"}), list(chunks(list(need), 50))):
+            for t, pg in res.items():
+                q = need.get(t)
+                img = clean_thumb(pg.get("thumbnail", {}).get("source", ""))
+                if q and img:
+                    cat[q]["poster"] = img
+                    n_img += 1
+    log("plakati: novih %d (iskanih %d), skupaj %d" % (n_img, len(need), sum(1 for q in qs if cat[q].get("poster"))))
+
+    def extracts(host, m, sl):
+        n = 0
+        with ThreadPoolExecutor(3) as ex:
+            for res in ex.map(lambda part: wiki_query(host, part, {"prop": "extracts", "exintro": "1", "explaintext": "1", "exsentences": "3", "exlimit": "20"}),
+                              list(chunks(list(m), 20))):
+                for t, pg in res.items():
+                    q = m.get(t)
+                    ext = pg.get("extract", "")
+                    if q and len(ext) > 40:
+                        cat[q]["ov"] = ext
+                        cat[q]["ovsl"] = sl
+                        n += 1
+        return n
+
+    n_sl = extracts("sl.wikipedia.org", by("slw", lambda x: not x.get("ovsl")), True)
+    log("slovenski opisi: novih", n_sl)
+    n_en = extracts("en.wikipedia.org", by("en", lambda x: not x.get("ov")), False)
+    log("angleški opisi: novih", n_en)
 
 
 # ---------- 4. trenutno gledano ----------
@@ -470,33 +479,52 @@ def people(cat):
     log("imena režiserjev:", len(out))
 
 
+KEEP = [n for n, _, _ in PROPS + PROPS2] + EXTRA + ["sl", "poster", "ov", "ovsl"]  # EXTRA vsebuje tudi slw
+
+
 def main():
     info_p = os.path.join(OUT, "info.json")
     info = json.load(open(info_p)) if os.path.exists(info_p) else {}
-    fresh = info.get("version") == VERSION and time.time() - info.get("catalogAt", 0) < 6 * 86400 and os.path.exists(os.path.join(OUT, "katalog.tsv.gz"))
+    have = os.path.exists(os.path.join(OUT, "katalog.tsv.gz"))
+    prev = read_catalog() if have else {}
+    fresh = have and info.get("version") == VERSION and info.get("complete", True) and time.time() - info.get("catalogAt", 0) < 6 * 86400
     if os.environ.get("CELOTEN") == "1":
         fresh = False
+        prev = {}
     if fresh:
         log("katalog je svež, osvežim le statistiko")
-        cat = read_catalog()
+        cat = prev
     else:
         cat = {}
         collect_ids(cat)
-        qs = list(cat)
-        add_props(cat, qs)
+        # podatke prejšnjega kataloga obdržimo; na novo le novi naslovi in vsak dan sedmina starih (ocene, oskarji)
+        wd = int(time.strftime("%j", NOW)) % 7
+        todo = []
+        for q, x in cat.items():
+            p = prev.get(q)
+            if p:
+                for k in KEEP:
+                    if k in p:
+                        x[k] = p[k]
+            if not p or not any(p.get(k) for k in ("genres", "dirs", "cast", "countries")) or int(q) % 7 == wd:
+                todo.append(q)
+        log("iz prejšnjega kataloga: %d, podrobnosti na novo: %d" % (len(cat) - len(todo), len(todo)))
+        add_props(cat, todo)
         before = len(cat)
         for q in [q for q, x in cat.items() if indian(x)]:
             del cat[q]
         log("izločenih indijskih:", before - len(cat))
+        write_catalog(cat)  # vmesni zapis
         describe(cat, list(cat))
         info["catalogAt"] = time.time()
-        people(cat)
+        if not over_budget():
+            people(cat)
     svet = trending(cat)
     for q in [q for q, x in cat.items() if indian(x)]:
         del cat[q]
     write_catalog(cat)
     json.dump(svet, open(os.path.join(OUT, "svet.json"), "w"), ensure_ascii=False)
-    info.update({"version": VERSION, "built": svet["built"], "count": len(cat),
+    info.update({"version": VERSION, "complete": not OVER[0], "built": svet["built"], "count": len(cat),
                  "katalog": os.path.getsize(os.path.join(OUT, "katalog.tsv.gz")), "opisi": os.path.getsize(os.path.join(OUT, "opisi.tsv.gz"))})
     json.dump(info, open(info_p, "w"))
     # pregled za preverjanje

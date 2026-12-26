@@ -1,7 +1,7 @@
 {
-  "version": "1.28",
-  "versionCode": 29,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.28/CozyTime.apk",
-  "sha256": "f9610d2f42a671d0654cdb4231f481b0498884334b360e7e14d5428e3ce1f816",
-  "notes": "Plakati filmov z Wikipedije (prej jih ni bilo), vrstica nalaganja v Predlogih."
+  "version": "1.29",
+  "versionCode": 30,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.29/CozyTime.apk",
+  "sha256": "375f686cdf03f5f41171198d904432f62dd09d6bf419a87b94c27838697eef8a",
+  "notes": "Popravljeno zatikanje in zamrznitev po spremembi kakovosti slike. Nov gumb: izbriši film s telefona. Prenovljeni Predlogi (oskarji, kritiki, okus, biseri, režiser, dolžina) – katalog se prvič pripravlja."
 }

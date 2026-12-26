@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-VERSION = 2
+VERSION = 3
 UA = "CozyTime-katalog/1.0 (Android film app; catalog builder on GitHub Actions) python-urllib"
 NOW = time.gmtime()
 YEAR = NOW.tm_year
@@ -53,7 +53,7 @@ def get(url, data=None, accept="application/json", tries=6):
     return None
 
 
-SPARQL_LOCK = threading.Semaphore(2)  # WDQS: največ dve hkratni poizvedbi
+SPARQL_LOCK = threading.Semaphore(4)  # WDQS dovoli 5 hkratnih poizvedb
 
 
 SP_N = [0, 0.0]
@@ -115,7 +115,7 @@ def collect_ids(cat):
         q = ids_query(SERIES_TYPES if tv else FILM_TYPES, "P580" if tv else "P577", y1, y2, min_links(y2, tv))
         return j, sparql(q)
 
-    with ThreadPoolExecutor(2) as ex:
+    with ThreadPoolExecutor(4) as ex:
         for (tv, y1, y2), rows in ex.map(run, jobs):
             if rows is None:
                 log("NI ODGOVORA za", "serije" if tv else "filme", y1, y2)
@@ -140,120 +140,110 @@ def chunks(l, n):
         yield l[i:i + n]
 
 
+WD_API = "https://www.wikidata.org/w/api.php"
+OSCARS = set()
+FESTIVALS = {"179808", "209459", "154590", "1011547", "1027904", "103360"}
+UNITS = {"7727": 1, "11574": 1 / 60, "25235": 60}
+
+
+def entities(ids, props, extra=None):
+    """Wikidata entitete po 50 naenkrat (hitreje kot SPARQL za podrobnosti)."""
+    params = {"action": "wbgetentities", "format": "json", "ids": "|".join("Q" + q for q in ids), "props": props, "maxlag": "5"}
+    params.update(extra or {})
+    for i in range(5):
+        r = get(WD_API + "?" + urllib.parse.urlencode(params)) or {}
+        if "entities" in r:
+            return r["entities"]
+        log("wbgetentities:", str(r.get("error", r))[:120], "poskus", i + 1)
+        time.sleep(5 * (i + 1))
+    return {}
+
+
+def claim_ids(claims, prop):
+    out = []
+    for c in claims.get(prop, []):
+        if c.get("rank") == "deprecated":
+            continue
+        dv = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+        if isinstance(dv, dict) and "numeric-id" in dv:
+            out.append(str(dv["numeric-id"]))
+    return out
+
+
+def qual_ids(c, prop):
+    return [str(x["datavalue"]["value"]["numeric-id"]) for x in c.get("qualifiers", {}).get(prop, []) if "datavalue" in x]
+
+
+def apply_entity(x, e):
+    claims = e.get("claims", {})
+    for name, prop, cap in PROPS + PROPS2:
+        x[name] = list(dict.fromkeys(claim_ids(claims, prop)))[:cap]
+    sl = e.get("labels", {}).get("sl", {}).get("value", "")
+    slw = e.get("sitelinks", {}).get("slwiki", {}).get("title", "")
+    x["slw"] = slw
+    x["sl"] = re.sub(r"\s*\((\d{4} )?(film|nanizanka|serija|TV-serija|televizijska serija)\)$", "", slw or sl)
+    # ocene kritikov: Metacritic (Q150248), Rotten Tomatoes (Q105584; prednost ima Tomatometer Q108403393)
+    rt_m = None
+    for c in claims.get("P444", []):
+        dv = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+        if not isinstance(dv, str):
+            continue
+        src = qual_ids(c, "P447")
+        mt = re.match(r"^\s*(\d+(?:\.\d+)?)\s*(%|/\s*100)?", dv)
+        if not mt or not src:
+            continue
+        val = int(round(float(mt.group(1))))
+        if val > 100:
+            continue
+        if "150248" in src:
+            x["mc"] = str(val)
+        elif "105584" in src:
+            m = qual_ids(c, "P459")
+            tomato = "108403393" in m
+            if tomato or (not m and rt_m is None):
+                x["rt"] = str(val)
+                rt_m = tomato or rt_m
+    wins = set(claim_ids(claims, "P166"))
+    ow = wins & OSCARS
+    x["wins"] = str(len(ow)) if ow else ""
+    x["bestpic"] = "1" if "102427" in wins else ""
+    on = set(claim_ids(claims, "P1411")) & OSCARS
+    x["noms"] = str(len(on)) if on else ""
+    x["fest"] = "1" if wins & FESTIVALS else ""
+    best = 0
+    for c in claims.get("P2047", []):
+        dv = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+        if not isinstance(dv, dict):
+            continue
+        try:
+            mins = float(dv["amount"]) * UNITS.get(dv.get("unit", "").rsplit("Q", 1)[-1], 0)
+        except (ValueError, KeyError):
+            continue
+        if 20 <= mins <= 600:
+            best = max(best, mins)
+    x["dur"] = str(int(round(best))) if best else ""
+
+
 def add_props(cat, qs):
-    def run(args):
-        name, prop, cap, part = args
-        vals = " ".join("wd:Q" + q for q in part)
-        rows = sparql("SELECT ?f (GROUP_CONCAT(DISTINCT STRAFTER(STR(?v), \"entity/Q\"); separator=\",\") AS ?vs) WHERE { VALUES ?f { %s } ?f wdt:%s ?v . } GROUP BY ?f" % (vals, prop))
-        return name, cap, rows
+    if not OSCARS:
+        rows = sparql("SELECT ?w WHERE { ?w wdt:P31 wd:Q19020 }") or []
+        OSCARS.update(qnum(v(r, "w")) for r in rows)
+        log("kategorij oskarjev:", len(OSCARS))
+    done = [0]
 
-    jobs = [(n, p, c, part) for (n, p, c) in PROPS + PROPS2 for part in chunks(qs, 300)]
-    with ThreadPoolExecutor(2) as ex:
-        for name, cap, rows in ex.map(run, jobs):
-            if rows is None:
-                log("NI ODGOVORA za", name)
-                continue
-            for r in rows:
-                q = qnum(v(r, "f"))
-                if q in cat:
-                    cat[q][name] = [x for x in v(r, "vs").split(",") if x.isdigit()][:cap]
+    def run(part):
+        return entities(part, "claims|labels|sitelinks", {"languages": "sl", "sitefilter": "slwiki"})
 
-    def run_sl(part):
-        vals = " ".join("wd:Q" + q for q in part)
-        return sparql("""SELECT ?f (SAMPLE(?l) AS ?sl) (SAMPLE(?w) AS ?slw) WHERE { VALUES ?f { %s }
-  OPTIONAL { ?f rdfs:label ?l FILTER(LANG(?l) = "sl") }
-  OPTIONAL { ?s schema:about ?f; schema:isPartOf <https://sl.wikipedia.org/>; schema:name ?w } } GROUP BY ?f""" % vals)
-
-    with ThreadPoolExecutor(2) as ex:
-        for rows in ex.map(run_sl, list(chunks(qs, 300))):
-            for r in rows or []:
-                q = qnum(v(r, "f"))
-                if q in cat:
-                    cat[q]["slw"] = v(r, "slw")
-                    sl = v(r, "slw") or v(r, "sl")
-                    cat[q]["sl"] = re.sub(r"\s*\((\d{4} )?(film|nanizanka|serija|TV-serija|televizijska serija)\)$", "", sl)
-    add_scores(cat, qs)
-    log("podrobnosti za", len(qs))
-
-
-def add_scores(cat, qs):
-    """Ocene kritikov (Metacritic, Rotten Tomatoes), oskarji in festivali, dolžina."""
-    def reviews(part):
-        vals = " ".join("wd:Q" + q for q in part)
-        return sparql("""SELECT ?f ?src ?sc ?m WHERE { VALUES ?f { %s } VALUES ?src { wd:Q150248 wd:Q105584 }
-  ?f p:P444 ?st . ?st ps:P444 ?sc; pq:P447 ?src . OPTIONAL { ?st pq:P459 ?m } }""" % vals)
-
-    def awards(part):
-        vals = " ".join("wd:Q" + q for q in part)
-        return sparql("""SELECT ?f (COUNT(DISTINCT ?w) AS ?wins) (MAX(?bp) AS ?best) WHERE { VALUES ?f { %s }
-  ?f p:P166 ?st . ?st ps:P166 ?w . ?w wdt:P31 wd:Q19020 . BIND(IF(?w = wd:Q102427, 1, 0) AS ?bp) } GROUP BY ?f""" % vals)
-
-    def noms(part):
-        vals = " ".join("wd:Q" + q for q in part)
-        return sparql("""SELECT ?f (COUNT(DISTINCT ?w) AS ?n) WHERE { VALUES ?f { %s }
-  ?f wdt:P1411 ?w . ?w wdt:P31 wd:Q19020 } GROUP BY ?f""" % vals)
-
-    def fest(part):
-        vals = " ".join("wd:Q" + q for q in part)
-        return sparql("""SELECT DISTINCT ?f WHERE { VALUES ?f { %s } VALUES ?w { wd:Q179808 wd:Q209459 wd:Q154590 wd:Q1011547 wd:Q1027904 wd:Q103360 }
-  ?f wdt:P166 ?w }""" % vals)
-
-    def dur(part):
-        vals = " ".join("wd:Q" + q for q in part)
-        return sparql("""SELECT ?f (MAX(?a) AS ?amt) (SAMPLE(?u) AS ?unit) WHERE { VALUES ?f { %s }
-  ?f p:P2047/psv:P2047 ?v . ?v wikibase:quantityAmount ?a; wikibase:quantityUnit ?u } GROUP BY ?f""" % vals)
-
-    parts = list(chunks(qs, 300))
-    with ThreadPoolExecutor(2) as ex:
-        for rows in ex.map(reviews, parts):
-            for row in rows or []:
-                q = qnum(v(row, "f"))
-                if q not in cat:
-                    continue
-                src, sc, m = qnum(v(row, "src")), v(row, "sc"), qnum(v(row, "m"))
-                mt = re.match(r"^\s*(\d+(?:\.\d+)?)\s*(%|/\s*100)?", sc)
-                if not mt:
-                    continue
-                val = int(round(float(mt.group(1))))
-                if val > 100:
-                    continue
-                if src == "150248":
-                    cat[q]["mc"] = str(val)
-                elif src == "105584":
-                    # Tomatometer (kritiki) ima prednost pred oceno publike
-                    if m == "108403393" or "rt" not in cat[q] or cat[q].get("rtm") != "1":
-                        if m == "108403393" or m == "":
-                            cat[q]["rt"] = str(val)
-                            cat[q]["rtm"] = "1" if m == "108403393" else cat[q].get("rtm", "0")
-        for rows in ex.map(awards, parts):
-            for row in rows or []:
-                q = qnum(v(row, "f"))
-                if q in cat:
-                    cat[q]["wins"] = v(row, "wins")
-                    cat[q]["bestpic"] = "1" if v(row, "best") in ("1", "1.0") else ""
-        for rows in ex.map(noms, parts):
-            for row in rows or []:
-                q = qnum(v(row, "f"))
-                if q in cat:
-                    cat[q]["noms"] = v(row, "n")
-        for rows in ex.map(fest, parts):
-            for row in rows or []:
-                q = qnum(v(row, "f"))
-                if q in cat:
-                    cat[q]["fest"] = "1"
-        for rows in ex.map(dur, parts):
-            for row in rows or []:
-                q = qnum(v(row, "f"))
-                if q not in cat:
-                    continue
-                try:
-                    a = float(v(row, "amt"))
-                except ValueError:
-                    continue
-                u = qnum(v(row, "unit"))
-                mins = a / 60 if u == "11574" else a * 60 if u == "25235" else a
-                if 20 <= mins <= 600:
-                    cat[q]["dur"] = str(int(round(mins)))
+    with ThreadPoolExecutor(4) as ex:
+        for ents in ex.map(run, list(chunks(qs, 50))):
+            for qq, e in ents.items():
+                q = qq.lstrip("Q")
+                if q in cat and "claims" in e:
+                    apply_entity(cat[q], e)
+                    done[0] += 1
+            if done[0] and done[0] % 5000 < 50:
+                log("podrobnosti:", done[0])
+    log("podrobnosti za", done[0], "od", len(qs))
 
 
 def indian(x):
@@ -299,7 +289,7 @@ def describe(cat, qs):
         return wiki_batch("en.wikipedia.org", part, True)
 
     n_img = 0
-    with ThreadPoolExecutor(3) as ex:
+    with ThreadPoolExecutor(4) as ex:
         for res in ex.map(run_en, list(chunks(titles, 20))):
             for t, (ext, img) in res.items():
                 q = by_en.get(t)
@@ -454,17 +444,16 @@ def people(cat):
     ids = sorted({d for x in cat.values() for d in x.get("dirs", [])}, key=int)
 
     def run(part):
-        vals = " ".join("wd:Q" + q for q in part)
-        return sparql("""SELECT ?p (SAMPLE(?sl) AS ?s) (SAMPLE(?en) AS ?e) WHERE { VALUES ?p { %s }
-  OPTIONAL { ?p rdfs:label ?sl FILTER(LANG(?sl) = "sl") } OPTIONAL { ?p rdfs:label ?en FILTER(LANG(?en) = "en") } } GROUP BY ?p""" % vals)
+        return entities(part, "labels", {"languages": "sl|en"})
 
     out = {}
-    with ThreadPoolExecutor(2) as ex:
-        for rows in ex.map(run, list(chunks(ids, 400))):
-            for row in rows or []:
-                name = v(row, "s") or v(row, "e")
+    with ThreadPoolExecutor(4) as ex:
+        for ents in ex.map(run, list(chunks(ids, 50))):
+            for qq, e in ents.items():
+                lb = e.get("labels", {})
+                name = lb.get("sl", lb.get("en", {})).get("value", "")
                 if name:
-                    out[qnum(v(row, "p"))] = name
+                    out[qq.lstrip("Q")] = name
     with gzip.open(os.path.join(OUT, "ljudje.tsv.gz"), "wt", encoding="utf-8", compresslevel=9) as f:
         for q in sorted(out, key=int):
             f.write("%s\t%s\n" % (q, clean(out[q])))

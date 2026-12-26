@@ -1,7 +1,7 @@
 {
-  "version": "1.22",
-  "versionCode": 23,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.22/CozyTime.apk",
-  "sha256": "92704734c333ebc5275494d081154e196d958eea14ab1af62aea0485f81ecdc2",
-  "notes": "Boljše prepoznavanje imen (npr. afo-harrypotter-0102-720 = Harry Potter S01E02). Različice istega filma v eni vrstici. Ko TV ugasneš in prižgeš, film nadaljuje. Priprava vnaprej z video čipom. Napačne podnapise sam zamenja s pravimi s spleta."
+  "version": "1.23",
+  "versionCode": 24,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.23/CozyTime.apk",
+  "sha256": "37d80f5c4d55ce7d29df5b3b5fbe68cc1e261066e81096fabafd070a79dbe50b",
+  "notes": "Lepša imena filmov na seznamu. Krajša, jasnejša sporočila. Ni več predlogov za pripravo vnaprej – vse se pretvori sproti. Telefon ne ustavi predvajanja, ko ugasneš zaslon. Večji gumbi v nastavitvah."
 }

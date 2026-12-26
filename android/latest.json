@@ -1,7 +1,7 @@
 {
-  "version": "1.20",
-  "versionCode": 21,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.20/CozyTime.apk",
-  "sha256": "68b0ecf814678fe4d8cc26762639389e82aaf4e5f8708e31b62dce105f6fec5d",
-  "notes": "Filmi HEVC/x265 na navadnem Chromecastu ne dajo več črne slike: telefon jih pretvori. Manj porabe baterije (posebej med pavzo)."
+  "version": "1.21",
+  "versionCode": 22,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.21/CozyTime.apk",
+  "sha256": "bd290b654d869b150a12227c2e144259c9723b70fb18a5278867ab612f0f1054",
+  "notes": "Pretvorba slike z video čipom telefona: brez zatikanja in z manj baterije. Ne izbere več podnapisov drugega filma iz skupne mape."
 }

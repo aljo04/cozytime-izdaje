@@ -9,11 +9,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: predlogi
+concurrency:
+  group: predlogi
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - name: prejšnji podatki
@@ -22,8 +24,10 @@ jobs:
           if git fetch -q origin podatki; then git archive FETCH_HEAD | tar -x -C data; fi
           ls -la data
       - name: katalog
-        run: python3 orodja/predlogi.py data 2>&1 | tee data/dnevnik.txt
+        timeout-minutes: 140
+        run: python3 -u orodja/predlogi.py data 2>&1 | tee data/dnevnik.txt
       - name: objavi
+        if: always()
         run: |
           cd data
           git init -q -b podatki

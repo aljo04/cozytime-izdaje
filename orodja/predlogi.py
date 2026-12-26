@@ -52,10 +52,18 @@ def get(url, data=None, accept="application/json", tries=6):
 SPARQL_LOCK = threading.Semaphore(2)  # WDQS: največ dve hkratni poizvedbi
 
 
+SP_N = [0, 0.0]
+
+
 def sparql(q):
+    t = time.time()
     with SPARQL_LOCK:
         r = get("https://query.wikidata.org/sparql", data=urllib.parse.urlencode({"query": q, "format": "json"}).encode(),
                 accept="application/sparql-results+json")
+    SP_N[0] += 1
+    SP_N[1] += time.time() - t
+    if SP_N[0] % 25 == 0:
+        log("SPARQL poizvedb: %d, povprečno %.1f s" % (SP_N[0], SP_N[1] / SP_N[0]))
     if r is None:
         return None
     return r["results"]["bindings"]

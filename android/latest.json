@@ -1,7 +1,7 @@
 {
-  "version": "1.23",
-  "versionCode": 24,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.23/CozyTime.apk",
-  "sha256": "37d80f5c4d55ce7d29df5b3b5fbe68cc1e261066e81096fabafd070a79dbe50b",
-  "notes": "Lepša imena filmov na seznamu. Krajša, jasnejša sporočila. Ni več predlogov za pripravo vnaprej – vse se pretvori sproti. Telefon ne ustavi predvajanja, ko ugasneš zaslon. Večji gumbi v nastavitvah."
+  "version": "1.24",
+  "versionCode": 25,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.24/CozyTime.apk",
+  "sha256": "9c572c65a76e6bff8089ad30ab39c4b8a9a2c146498fd12b895db2aa5db9c060",
+  "notes": "Ko se film zatika, te vpraša, ali naj zniža kakovost (gumb »Kakovost slike« je tudi v predvajalniku). Hitrejši začetek. Podnapise iz druge izdaje sam uskladi z govorom. Novo stikalo »Jasnejši govor«. Video čip se sam preizkusi. Serije si zapomnijo zvok in podnapise. Zvok in slika ostaneta usklajena ves film. Pravilno prikaže tudi TV posnetke (prepletena slika)."
 }

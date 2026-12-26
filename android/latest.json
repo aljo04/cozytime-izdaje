@@ -1,7 +1,1 @@
-{
-  "version": "1.32",
-  "versionCode": 33,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.32/CozyTime.apk",
-  "sha256": "8f845f1e28d97bde04c2096bdd75225ca50c37694847ee7300c85c4e5b074930",
-  "notes": "Brisanje filmov zdaj deluje (aplikacija prvič vpraša za dovoljenje). Dolg pritisk na film: Izbriši s telefona. Podnapisi druge serije z isto oznako epizode se ne izberejo več."
-}
+{"version": "1.33", "versionCode": 34, "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.33/CozyTime.apk", "sha256": "71b9046bed0446c9b36b06d7f003748139ef84240ac13393beea04441726d982", "notes": "»Zaključeno« namesto »gledano«. Video čip se preizkusi na celotni poti, preden ga uporabim. Več filma pripravljenega vnaprej med gledanjem. Enoten videz gumbov in oken."}

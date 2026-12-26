@@ -1,7 +1,7 @@
 {
-  "version": "1.27",
-  "versionCode": 28,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.27/CozyTime.apk",
-  "sha256": "90bca97372f62a2ac24c77364e3d5beb5c1e06575e2b504d1f60c502841e32ad",
-  "notes": "Predlogi: popravljen seznam »Ta teden najbolj gledani« in slike, indijski filmi so izločeni, nov filter let od–do (vpišeš npr. 03 do 26), gumb »Kopiraj izvirni naslov«."
+  "version": "1.28",
+  "versionCode": 29,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.28/CozyTime.apk",
+  "sha256": "f9610d2f42a671d0654cdb4231f481b0498884334b360e7e14d5428e3ce1f816",
+  "notes": "Plakati filmov z Wikipedije (prej jih ni bilo), vrstica nalaganja v Predlogih."
 }

@@ -1,0 +1,89 @@
+[  60s] HTTP 500 https://query.wikidata.org/sparql poskus 1
+[  60s] HTTP 500 https://query.wikidata.org/sparql poskus 1
+[ 125s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[ 125s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[ 163s] HTTP 502 https://query.wikidata.org/sparql poskus 3
+[ 195s] HTTP 500 https://query.wikidata.org/sparql poskus 3
+[ 238s] HTTP 500 https://query.wikidata.org/sparql poskus 4
+[ 283s] HTTP 500 https://query.wikidata.org/sparql poskus 4
+[ 318s] HTTP 500 https://query.wikidata.org/sparql poskus 5
+[ 364s] HTTP 500 https://query.wikidata.org/sparql poskus 5
+[ 403s] HTTP 500 https://query.wikidata.org/sparql poskus 6
+[ 449s] HTTP 500 https://query.wikidata.org/sparql poskus 6
+[ 479s] NI ODGOVORA za filme 1920 1920
+[ 479s] NI ODGOVORA za filme 1921 1921
+[ 493s] HTTP 500 https://query.wikidata.org/sparql poskus 1
+[ 502s] HTTP 502 https://query.wikidata.org/sparql poskus 1
+[ 558s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[ 567s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[ 628s] HTTP 500 https://query.wikidata.org/sparql poskus 3
+[ 637s] HTTP 500 https://query.wikidata.org/sparql poskus 3
+[ 704s] HTTP 500 https://query.wikidata.org/sparql poskus 4
+[ 712s] HTTP 500 https://query.wikidata.org/sparql poskus 4
+[ 762s] HTTP 502 https://query.wikidata.org/sparql poskus 5
+[ 784s] HTTP 500 https://query.wikidata.org/sparql poskus 5
+[ 847s] HTTP 500 https://query.wikidata.org/sparql poskus 6
+[ 869s] HTTP 500 https://query.wikidata.org/sparql poskus 6
+[ 899s] NI ODGOVORA za filme 1922 1922
+[ 899s] NI ODGOVORA za filme 1923 1923
+[ 937s] HTTP 500 https://query.wikidata.org/sparql poskus 1
+[ 959s] HTTP 500 https://query.wikidata.org/sparql poskus 1
+[1003s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[1024s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[1049s] HTTP 502 https://query.wikidata.org/sparql poskus 3
+[1073s] HTTP 500 https://query.wikidata.org/sparql poskus 3
+[1124s] HTTP 500 https://query.wikidata.org/sparql poskus 4
+[1148s] HTTP 500 https://query.wikidata.org/sparql poskus 4
+[1204s] HTTP 500 https://query.wikidata.org/sparql poskus 5
+[1228s] HTTP 500 https://query.wikidata.org/sparql poskus 5
+[1289s] HTTP 500 https://query.wikidata.org/sparql poskus 6
+[1313s] HTTP 500 https://query.wikidata.org/sparql poskus 6
+[1343s] NI ODGOVORA za filme 1924 1924
+[1343s] NI ODGOVORA za filme 1925 1925
+[1379s] HTTP 500 https://query.wikidata.org/sparql poskus 1
+[1403s] HTTP 500 https://query.wikidata.org/sparql poskus 1
+[1444s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[1468s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[1514s] HTTP 500 https://query.wikidata.org/sparql poskus 3
+[1538s] HTTP 500 https://query.wikidata.org/sparql poskus 3
+[1589s] HTTP 500 https://query.wikidata.org/sparql poskus 4
+[1614s] HTTP 500 https://query.wikidata.org/sparql poskus 4
+[1620s] HTTP 502 https://query.wikidata.org/sparql poskus 5
+[1694s] HTTP 500 https://query.wikidata.org/sparql poskus 5
+[1706s] HTTP 500 https://query.wikidata.org/sparql poskus 6
+[1736s] NI ODGOVORA za filme 1926 1926
+[1779s] HTTP 500 https://query.wikidata.org/sparql poskus 6
+[1796s] HTTP 500 https://query.wikidata.org/sparql poskus 1
+[1809s] NI ODGOVORA za filme 1927 1927
+[1861s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[1874s] HTTP 504 https://query.wikidata.org/sparql poskus 1
+[1931s] HTTP 500 https://query.wikidata.org/sparql poskus 3
+[1939s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[2006s] HTTP 500 https://query.wikidata.org/sparql poskus 4
+[2009s] HTTP 500 https://query.wikidata.org/sparql poskus 3
+[2084s] HTTP 500 https://query.wikidata.org/sparql poskus 4
+[2086s] HTTP 500 https://query.wikidata.org/sparql poskus 5
+[2164s] HTTP 500 https://query.wikidata.org/sparql poskus 5
+[2172s] HTTP 500 https://query.wikidata.org/sparql poskus 6
+[2202s] NI ODGOVORA za filme 1928 1928
+[2249s] HTTP 500 https://query.wikidata.org/sparql poskus 6
+[2262s] HTTP 500 https://query.wikidata.org/sparql poskus 1
+[2279s] NI ODGOVORA za filme 1929 1929
+[2327s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[2339s] HTTP 500 https://query.wikidata.org/sparql poskus 1
+[2397s] HTTP 500 https://query.wikidata.org/sparql poskus 3
+[2405s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[2472s] HTTP 500 https://query.wikidata.org/sparql poskus 4
+[2475s] HTTP 500 https://query.wikidata.org/sparql poskus 3
+[2550s] HTTP 500 https://query.wikidata.org/sparql poskus 4
+[2552s] HTTP 500 https://query.wikidata.org/sparql poskus 5
+[2630s] HTTP 500 https://query.wikidata.org/sparql poskus 5
+[2637s] HTTP 500 https://query.wikidata.org/sparql poskus 6
+[2667s] NI ODGOVORA za filme 1930 1930
+[2715s] HTTP 500 https://query.wikidata.org/sparql poskus 6
+[2727s] HTTP 500 https://query.wikidata.org/sparql poskus 1
+[2745s] NI ODGOVORA za filme 1931 1931
+[2792s] HTTP 500 https://query.wikidata.org/sparql poskus 2
+[2805s] HTTP 500 https://query.wikidata.org/sparql poskus 1
+[2862s] HTTP 500 https://query.wikidata.org/sparql poskus 3
+[2878s] HTTP 504 https://query.wikidata.org/sparql poskus 2

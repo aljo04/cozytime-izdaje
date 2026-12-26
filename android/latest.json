@@ -1,7 +1,7 @@
 {
-  "version": "1.26",
-  "versionCode": 27,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.26/CozyTime.apk",
-  "sha256": "25a3c9d3a39f2ae18eacb29fd0f925d4042cc7e424a371d2e469d93ee65aed08",
-  "notes": "Novo: Predlogi – kaj je ta teden najbolj gledano na svetu, najbolje ocenjeni v zadnjem letu in predlogi zate po tem, kar si pogledal. Ocene IMDb, filter žanra in ocene (7+/8+), Želim videti, Že videl, Ne zanima me. »Podobni filmi« in ocena IMDb tudi v oknu tvojega filma. Tudi za serije."
+  "version": "1.27",
+  "versionCode": 28,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.27/CozyTime.apk",
+  "sha256": "90bca97372f62a2ac24c77364e3d5beb5c1e06575e2b504d1f60c502841e32ad",
+  "notes": "Predlogi: popravljen seznam »Ta teden najbolj gledani« in slike, indijski filmi so izločeni, nov filter let od–do (vpišeš npr. 03 do 26), gumb »Kopiraj izvirni naslov«."
 }

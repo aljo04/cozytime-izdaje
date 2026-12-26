@@ -1,7 +1,7 @@
 {
-  "version": "1.29",
-  "versionCode": 30,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.29/CozyTime.apk",
-  "sha256": "375f686cdf03f5f41171198d904432f62dd09d6bf419a87b94c27838697eef8a",
-  "notes": "Popravljeno zatikanje in zamrznitev po spremembi kakovosti slike. Nov gumb: izbriši film s telefona. Prenovljeni Predlogi (oskarji, kritiki, okus, biseri, režiser, dolžina) – katalog se prvič pripravlja."
+  "version": "1.30",
+  "versionCode": 31,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.30/CozyTime.apk",
+  "sha256": "fe26bbe86018ffc28442541f597c0a9710d4d353e9d3b7541bba30d4d022d93f",
+  "notes": "Natančnejši dnevnik ob zatikanju (koliko filma je telefon pripravil vnaprej), da najdemo pravi vzrok. Vse iz 1.29 ostane."
 }

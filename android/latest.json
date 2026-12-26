@@ -1,7 +1,7 @@
 {
-  "version": "1.25",
-  "versionCode": 26,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.25/CozyTime.apk",
-  "sha256": "42ae0f1709f4cffa2b51e10f33f95f342baa98885db047d78f3c7e2937f912ce",
-  "notes": "Plakati in opisi filmov pridejo sami, brez ključa in registracije: filmi z Wikipedije (naslov in opis v slovenščini, kjer obstaja), serije s TVmaze."
+  "version": "1.26",
+  "versionCode": 27,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.26/CozyTime.apk",
+  "sha256": "25a3c9d3a39f2ae18eacb29fd0f925d4042cc7e424a371d2e469d93ee65aed08",
+  "notes": "Novo: Predlogi – kaj je ta teden najbolj gledano na svetu, najbolje ocenjeni v zadnjem letu in predlogi zate po tem, kar si pogledal. Ocene IMDb, filter žanra in ocene (7+/8+), Želim videti, Že videl, Ne zanima me. »Podobni filmi« in ocena IMDb tudi v oknu tvojega filma. Tudi za serije."
 }

@@ -1,7 +1,7 @@
 {
-  "version": "1.31",
-  "versionCode": 32,
-  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.31/CozyTime.apk",
-  "sha256": "6034861959e249e2dcb759c8dd6c8b90cca860f20c66789b3a11e6b4293f8c96",
-  "notes": "Če ugasneš med odjavno špico, je film ali epizoda označena kot videna. Naslednja epizoda se ne začne več sama – le ponudi jo."
+  "version": "1.32",
+  "versionCode": 33,
+  "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.32/CozyTime.apk",
+  "sha256": "8f845f1e28d97bde04c2096bdd75225ca50c37694847ee7300c85c4e5b074930",
+  "notes": "Brisanje filmov zdaj deluje (aplikacija prvič vpraša za dovoljenje). Dolg pritisk na film: Izbriši s telefona. Podnapisi druge serije z isto oznako epizode se ne izberejo več."
 }

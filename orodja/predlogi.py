@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 VERSION = 5
-UA = "CozyTime-katalog/1.0 (Android film app; catalog builder on GitHub Actions) python-urllib"
+UA = "CozyTime-katalog/1.1 (https://github.com/aljo04/cozytime-izdaje; catalog builder on GitHub Actions) python-urllib"
 NOW = time.gmtime()
 YEAR = NOW.tm_year
 T0 = time.time()

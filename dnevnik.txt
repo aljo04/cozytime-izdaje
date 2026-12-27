@@ -1,0 +1,51 @@
+[   7s] vrsta Q11424 202735 v 7 s
+[   7s] vrsta Q24869 2 v 0 s
+[   9s] vrsta Q202866 3103 v 2 s
+[   9s] vrsta Q29168811 6 v 0 s
+[   9s] vrsta Q93204 6 v 0 s
+[  14s] vrsta Q5398426 34695 v 5 s
+[  14s] vrsta Q1259759 1858 v 0 s
+[  14s] vrsta Q581714 14 v 0 s
+[  14s] vrsta Q526877 769 v 0 s
+[  14s] kandidatov: 242175
+[  16s] SPARQL poizvedb: 25, povprečno 0.8 s
+[  20s] SPARQL poizvedb: 50, povprečno 0.7 s
+[  23s] SPARQL poizvedb: 75, povprečno 0.6 s
+[  24s] SPARQL poizvedb: 100, povprečno 0.5 s
+[  26s] SPARQL poizvedb: 125, povprečno 0.5 s
+[  28s] SPARQL poizvedb: 150, povprečno 0.5 s
+[  30s] SPARQL poizvedb: 175, povprečno 0.4 s
+[  32s] SPARQL poizvedb: 200, povprečno 0.4 s
+[  34s] SPARQL poizvedb: 225, povprečno 0.4 s
+[  36s] SPARQL poizvedb: 250, povprečno 0.4 s
+[  38s] SPARQL poizvedb: 275, povprečno 0.4 s
+[  39s] SPARQL poizvedb: 300, povprečno 0.4 s
+[  41s] SPARQL poizvedb: 325, povprečno 0.4 s
+[  43s] SPARQL poizvedb: 350, povprečno 0.4 s
+[  44s] SPARQL poizvedb: 375, povprečno 0.4 s
+[  46s] SPARQL poizvedb: 400, povprečno 0.4 s
+[  48s] SPARQL poizvedb: 425, povprečno 0.3 s
+[  50s] SPARQL poizvedb: 450, povprečno 0.3 s
+[  51s] SPARQL poizvedb: 475, povprečno 0.3 s
+[  54s] SPARQL poizvedb: 500, povprečno 0.3 s
+[  57s] SPARQL poizvedb: 525, povprečno 0.3 s
+[  59s] SPARQL poizvedb: 550, povprečno 0.4 s
+[  61s] SPARQL poizvedb: 575, povprečno 0.3 s
+[  63s] SPARQL poizvedb: 600, povprečno 0.3 s
+[  64s] naslovov: 41542 filmov 32981 serij 8561
+[  64s] iz prejšnjega kataloga: 33150, podrobnosti na novo: 8392
+[  66s] SPARQL poizvedb: 625, povprečno 0.3 s
+[  66s] osnovni podatki (žanr, država, jezik) za 4398 od 4398
+[  70s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[  70s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[  70s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[  85s] plakati: novih 939 (iskanih 9804), skupaj 32677
+[  85s] kategorij oskarjev: 55
+[  85s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1013: 10.983333333333 seconds lagged.', 'host': 'wdqs1013', 'lag': 10.983333 poskus 1
+[  85s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1013: 10.983333333333 seconds lagged.', 'host': 'wdqs1013', 'lag': 10.983333 poskus 1
+[  90s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1013: 10.983333333333 seconds lagged.', 'host': 'wdqs1013', 'lag': 10.983333 poskus 2
+[  90s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1013: 10.983333333333 seconds lagged.', 'host': 'wdqs1013', 'lag': 10.983333 poskus 2
+[ 100s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1013: 10.983333333333 seconds lagged.', 'host': 'wdqs1013', 'lag': 10.983333 poskus 3
+[ 100s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1013: 10.983333333333 seconds lagged.', 'host': 'wdqs1013', 'lag': 10.983333 poskus 3
+[ 115s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1013: 10.983333333333 seconds lagged.', 'host': 'wdqs1013', 'lag': 10.983333 poskus 4
+[ 115s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1013: 10.983333333333 seconds lagged.', 'host': 'wdqs1013', 'lag': 10.983333 poskus 4

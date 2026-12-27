@@ -554,8 +554,11 @@ def main():
         if not over_budget():
             people(cat)
     svet = trending(cat)
-    for q in [q for q, x in cat.items() if indian(x)]:
+    gone = [q for q, x in cat.items() if indian(x)]
+    for q in gone:
         del cat[q]
+    if gone:
+        info["catalogAt"] = time.time()  # telefon prenese katalog le, ko se catalogAt spremeni
     write_catalog(cat)
     json.dump(svet, open(os.path.join(OUT, "svet.json"), "w"), ensure_ascii=False)
     info.update({"version": VERSION, "complete": not OVER[0], "built": svet["built"], "count": len(cat),

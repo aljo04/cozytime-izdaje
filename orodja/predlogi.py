@@ -513,6 +513,14 @@ def people(cat):
 KEEP = [n for n, _, _ in PROPS + PROPS2] + EXTRA + ["sl", "poster", "ov", "ovsl"]  # EXTRA vsebuje tudi slw
 
 
+def katalog_sum(p):
+    import hashlib
+    if not os.path.exists(p):
+        return ""
+    with gzip.open(p, "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()
+
+
 def main():
     info_p = os.path.join(OUT, "info.json")
     info = json.load(open(info_p)) if os.path.exists(info_p) else {}
@@ -557,9 +565,11 @@ def main():
     gone = [q for q, x in cat.items() if indian(x)]
     for q in gone:
         del cat[q]
-    if gone:
-        info["catalogAt"] = time.time()  # telefon prenese katalog le, ko se catalogAt spremeni
+    kp = os.path.join(OUT, "katalog.tsv.gz")
+    old_sum = katalog_sum(kp)
     write_catalog(cat)
+    if katalog_sum(kp) != old_sum:
+        info["catalogAt"] = time.time()  # telefon prenese katalog le, ko se catalogAt spremeni
     json.dump(svet, open(os.path.join(OUT, "svet.json"), "w"), ensure_ascii=False)
     info.update({"version": VERSION, "complete": not OVER[0], "built": svet["built"], "count": len(cat),
                  "katalog": os.path.getsize(os.path.join(OUT, "katalog.tsv.gz")), "opisi": os.path.getsize(os.path.join(OUT, "opisi.tsv.gz"))})

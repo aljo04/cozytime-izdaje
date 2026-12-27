@@ -214,3 +214,15 @@
 [1415s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
 [1415s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
 [1415s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1460s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1460s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1461s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1476s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1476s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1476s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1520s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1520s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1520s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1535s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1535s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1535s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1

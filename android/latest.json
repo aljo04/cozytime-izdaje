@@ -1,1 +1,1 @@
-{"version": "1.37", "versionCode": 38, "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.37/CozyTime.apk", "sha256": "6d80f5e32ae29c5f4547d705079028187625cd1f1091cd83ec27222833187e4c", "notes": "Popravek zatikanja. Slike v Predlogih."}
+{"version": "1.38", "versionCode": 39, "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.38/CozyTime.apk", "sha256": "2f4dbe25e359ebc9cfee557fdc2094961990617f8c5ee84445bfdd8da94b9da2", "notes": "Brez slik predlogov na glavnem zaslonu. Nov katalog predlogov se prenese takoj."}

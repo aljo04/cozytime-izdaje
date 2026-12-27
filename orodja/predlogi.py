@@ -298,7 +298,7 @@ def wiki_query(host, titles, params):
     return {back.get(pg.get("title", ""), pg.get("title", "")): pg for pg in q.get("pages", [])}
 
 
-def describe(cat, qs):
+def describe(cat, qs, images=True, texts=True):
     """Plakati (50 naenkrat), nato angleški in slovenski opisi (20 naenkrat) – le za naslove, ki jih še nimajo."""
     def by(field, want):
         m = {}
@@ -308,7 +308,7 @@ def describe(cat, qs):
                 m.setdefault(x[field], q)
         return m
 
-    need = by("en", lambda x: not x.get("poster"))
+    need = by("en", lambda x: not x.get("poster")) if images else {}
     n_img = 0
     with ThreadPoolExecutor(3) as ex:
         for res in ex.map(lambda part: wiki_query("en.wikipedia.org", part, {"prop": "pageimages", "piprop": "thumbnail", "pilicense": "any",
@@ -319,7 +319,10 @@ def describe(cat, qs):
                 if q and img:
                     cat[q]["poster"] = img
                     n_img += 1
-    log("plakati: novih %d (iskanih %d), skupaj %d" % (n_img, len(need), sum(1 for q in qs if cat[q].get("poster"))))
+    if images:
+        log("plakati: novih %d (iskanih %d), skupaj %d" % (n_img, len(need), sum(1 for q in qs if cat[q].get("poster"))))
+    if not texts:
+        return
 
     def extracts(host, m, sl):
         n = 0
@@ -509,13 +512,15 @@ def main():
             if not p or not any(p.get(k) for k in ("genres", "dirs", "cast", "countries")) or int(q) % 7 == wd:
                 todo.append(q)
         log("iz prejšnjega kataloga: %d, podrobnosti na novo: %d" % (len(cat) - len(todo), len(todo)))
+        # plakati najprej (jih uporabnik najbolj opazi, ~800 poizvedb): ne smejo ostati za podrobnostmi, ki lahko porabijo ves čas
+        describe(cat, list(cat), images=True, texts=False)
         add_props(cat, todo)
         before = len(cat)
         for q in [q for q, x in cat.items() if indian(x)]:
             del cat[q]
         log("izločenih indijskih:", before - len(cat))
         write_catalog(cat)  # vmesni zapis
-        describe(cat, list(cat))
+        describe(cat, list(cat), images=True, texts=True)
         info["catalogAt"] = time.time()
         if not over_budget():
             people(cat)

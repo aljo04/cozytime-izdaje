@@ -427,3 +427,15 @@
 [2541s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.5 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.5, 'type': 'wikibas poskus 1
 [2546s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.5 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.5, 'type': 'wikibas poskus 2
 [2546s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.5 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.5, 'type': 'wikibas poskus 2
+[2556s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.5 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.5, 'type': 'wikibas poskus 3
+[2556s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.5 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.5, 'type': 'wikibas poskus 3
+[2572s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.5 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.5, 'type': 'wikibas poskus 4
+[2572s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.5 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.5, 'type': 'wikibas poskus 4
+[2592s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.5 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.5, 'type': 'wikibas poskus 5
+[2592s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.5 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.5, 'type': 'wikibas poskus 5
+[2617s] imena režiserjev: 11763
+[2617s] statistika ogledov za 7 dni, 2586 člankov
+[2620s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.4833333333333 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.4833333 poskus 1
+[2625s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.4833333333333 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.4833333 poskus 2
+[2635s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.4833333333333 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.4833333 poskus 3
+[2650s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 8.4833333333333 seconds lagged.', 'host': 'wdqs1017', 'lag': 8.4833333 poskus 4

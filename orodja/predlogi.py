@@ -296,6 +296,9 @@ def basic_props(cat, qs):
 
 
 def indian(x):
+    # brez države in jezika v Wikidati so skoraj vedno novi indijski filmi (Ali: indijskih nikoli) – izločimo tudi te
+    if x.get("genres") is not None and not x.get("countries") and not x.get("langs"):
+        return True
     return "668" in x.get("countries", []) or any(l in INDIAN_LANGS for l in x.get("langs", []))
 
 

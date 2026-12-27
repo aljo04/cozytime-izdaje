@@ -177,3 +177,17 @@
 [1073s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1016: 10.45 seconds lagged.', 'host': 'wdqs1016', 'lag': 10.45, 'type': 'wik poskus 2
 [1083s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1016: 10.45 seconds lagged.', 'host': 'wdqs1016', 'lag': 10.45, 'type': 'wik poskus 3
 [1083s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1016: 10.45 seconds lagged.', 'host': 'wdqs1016', 'lag': 10.45, 'type': 'wik poskus 3
+[1098s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1016: 10.45 seconds lagged.', 'host': 'wdqs1016', 'lag': 10.45, 'type': 'wik poskus 4
+[1098s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1016: 10.45 seconds lagged.', 'host': 'wdqs1016', 'lag': 10.45, 'type': 'wik poskus 4
+[1118s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 7.65 seconds lagged.', 'host': 'wdqs1012', 'lag': 7.65, 'type': 'wikib poskus 5
+[1118s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 7.65 seconds lagged.', 'host': 'wdqs1012', 'lag': 7.65, 'type': 'wikib poskus 5
+[1143s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 7.65 seconds lagged.', 'host': 'wdqs1012', 'lag': 7.65, 'type': 'wikib poskus 1
+[1143s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 7.65 seconds lagged.', 'host': 'wdqs1012', 'lag': 7.65, 'type': 'wikib poskus 1
+[1148s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 7.65 seconds lagged.', 'host': 'wdqs1012', 'lag': 7.65, 'type': 'wikib poskus 2
+[1148s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 7.65 seconds lagged.', 'host': 'wdqs1012', 'lag': 7.65, 'type': 'wikib poskus 2
+[1158s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 7.65 seconds lagged.', 'host': 'wdqs1012', 'lag': 7.65, 'type': 'wikib poskus 3
+[1158s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 7.65 seconds lagged.', 'host': 'wdqs1012', 'lag': 7.65, 'type': 'wikib poskus 3
+[1173s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 8.4666666666667 seconds lagged.', 'host': 'wdqs1012', 'lag': 8.4666666 poskus 4
+[1173s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 8.4666666666667 seconds lagged.', 'host': 'wdqs1012', 'lag': 8.4666666 poskus 4
+[1194s][1194s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 8.4666666666667 seconds lagged.', 'host': 'wdqs1012', 'lag': 8.4666666 poskus 5
+ wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 8.4666666666667 seconds lagged.', 'host': 'wdqs1012', 'lag': 8.4666666 poskus 5

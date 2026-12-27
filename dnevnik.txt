@@ -252,3 +252,30 @@
 [1782s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
 [1782s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
 [1783s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1826s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1826s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1826s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1841s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1841s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1841s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1884s] angleški opisi: novih 38200
+[1884s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 1
+[1884s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 1
+[1884s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 1
+[1884s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 1
+[1889s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 2
+[1889s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 2
+[1889s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 2
+[1889s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 2
+[1899s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 3
+[1899s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 3
+[1899s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 3
+[1899s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 3
+[1914s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 4
+[1914s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 4
+[1914s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 4
+[1914s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 4
+[1935s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 5
+[1935s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 5
+[1935s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 5
+[1935s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1017: 6.2166666666667 seconds lagged.', 'host': 'wdqs1017', 'lag': 6.2166666 poskus 5

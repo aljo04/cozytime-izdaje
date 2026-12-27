@@ -1,1 +1,1 @@
-{"version": "1.39", "versionCode": 40, "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.39/CozyTime.apk", "sha256": "9a4f48c57e373b9cd69db62372d0af3a39a94e8d5b42e1c7f60beedcf41a7f6e", "notes": "Popravek video čipa (x265 10-bit se ne bi smel več zatikati)."}
+{"version": "1.40", "versionCode": 41, "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.40/CozyTime.apk", "sha256": "ebe36a95e46ed0114bddf712cd553600f9d12b0a948b2154c4a6c5e8d03031e9", "notes": "Popravki video čipa za tekoče predvajanje x265 10-bit."}

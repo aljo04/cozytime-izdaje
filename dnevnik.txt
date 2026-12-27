@@ -191,3 +191,14 @@
 [1173s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 8.4666666666667 seconds lagged.', 'host': 'wdqs1012', 'lag': 8.4666666 poskus 4
 [1194s][1194s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 8.4666666666667 seconds lagged.', 'host': 'wdqs1012', 'lag': 8.4666666 poskus 5
  wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1012: 8.4666666666667 seconds lagged.', 'host': 'wdqs1012', 'lag': 8.4666666 poskus 5
+[1262s] podrobnosti: 5000
+[1273s] podrobnosti za 6892 od 8392
+[1273s] izločenih indijskih: 2091
+[1278s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1278s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1278s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1291s] plakati: novih 0 (iskanih 8693), skupaj 30758
+[1332s] slovenski opisi: novih 1232
+[1333s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1333s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1
+[1333s] HTTP 429 https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&ti poskus 1

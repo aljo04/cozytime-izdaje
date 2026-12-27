@@ -270,6 +270,31 @@ def add_props(cat, qs):
     log("podrobnosti za", done[0], "od", len(qs))
 
 
+def basic_props(cat, qs):
+    """Žanr, država in jezik po SPARQL (VALUES po 300 – hitro, brez omejitev wbgetentities):
+    da so indijski filmi izločeni in žanri znani tudi za naslove, ki podrobnosti še nimajo."""
+    def run(part):
+        vals = " ".join("wd:Q" + q for q in part)
+        return sparql("""SELECT ?f (GROUP_CONCAT(DISTINCT ?g; separator=",") AS ?gs) (GROUP_CONCAT(DISTINCT ?c; separator=",") AS ?cs)
+  (GROUP_CONCAT(DISTINCT ?l; separator=",") AS ?ls) WHERE { VALUES ?f { %s }
+  OPTIONAL { ?f wdt:P136 ?g } OPTIONAL { ?f wdt:P495 ?c } OPTIONAL { ?f wdt:P364 ?l } } GROUP BY ?f""" % vals, tries=4)
+
+    n = 0
+    with ThreadPoolExecutor(4) as ex:
+        for rows in ex.map(run, list(chunks(qs, 300))):
+            for r in rows or []:
+                q = qnum(v(r, "f"))
+                x = cat.get(q)
+                if not x:
+                    continue
+                for name, key, cap in (("genres", "gs", 6), ("countries", "cs", 4), ("langs", "ls", 3)):
+                    ids = [qnum(u) for u in v(r, key).split(",") if u]
+                    if ids and not x.get(name):
+                        x[name] = list(dict.fromkeys(ids))[:cap]
+                n += 1
+    log("osnovni podatki (žanr, država, jezik) za", n, "od", len(qs))
+
+
 def indian(x):
     return "668" in x.get("countries", []) or any(l in INDIAN_LANGS for l in x.get("langs", []))
 
@@ -513,6 +538,7 @@ def main():
                 todo.append(q)
         log("iz prejšnjega kataloga: %d, podrobnosti na novo: %d" % (len(cat) - len(todo), len(todo)))
         # plakati najprej (jih uporabnik najbolj opazi, ~800 poizvedb): ne smejo ostati za podrobnostmi, ki lahko porabijo ves čas
+        basic_props(cat, [q for q, x in cat.items() if not x.get("countries") or not x.get("genres")])
         describe(cat, list(cat), images=True, texts=False)
         add_props(cat, todo)
         before = len(cat)

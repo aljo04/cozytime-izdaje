@@ -1,1 +1,1 @@
-{"version": "1.41", "versionCode": 42, "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.41/CozyTime.apk", "sha256": "61cd6f274b00b66b2ff81d0887b1c33f6820255c436a7cd3bbaf4a11d5540d3f", "notes": "Video čip ne preklopi več napačno na počasno pretvorbo."}
+{"version": "1.42", "versionCode": 43, "url": "https://raw.githubusercontent.com/aljo04/cozytime-izdaje/main/android/1.42/CozyTime.apk", "sha256": "cfa298bccca9ef17c095f9f32a8b4567efa707a33f54fa2d43245e5e3b996161", "notes": "Po 1 uri pavze se aplikacija sama ugasne (baterija)."}

@@ -1,0 +1,75 @@
+[   0s] katalog je svež, osvežim le statistiko
+[   1s] statistika ogledov za 7 dni, 2339 člankov
+[   2s] kategorij oskarjev: 56
+[   2s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1021: 12.5 seconds lagged.', 'host': 'wdqs1021', 'lag': 12.5, 'type': 'wikib poskus 1
+[   7s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1021: 12.5 seconds lagged.', 'host': 'wdqs1021', 'lag': 12.5, 'type': 'wikib poskus 2
+[  18s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1021: 12.5 seconds lagged.', 'host': 'wdqs1021', 'lag': 12.5, 'type': 'wikib poskus 3
+[  33s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1018: 11.383333333333 seconds lagged.', 'host': 'wdqs1018', 'lag': 11.383333 poskus 4
+[  53s] wbgetentities: {'code': 'maxlag', 'info': 'Waiting for wdqs1018: 11.383333333333 seconds lagged.', 'host': 'wdqs1018', 'lag': 11.383333 poskus 5
+[  78s] podrobnosti za 0 od 16
+[  78s] plakati: novih 14 (iskanih 16), skupaj 14
+[  78s] slovenski opisi: novih 0
+[  78s] angleški opisi: novih 16
+[  78s] dodanih novih iz statistike: 16
+[  80s] info: {"catalogAt": 1798889642.335223, "version": 5, "complete": true, "built": "2027-01-02T11:32:42Z", "count": 39442, "katalog": 3920610, "opisi": 6017423}
+[  80s] svet films:
+  Avengers: Doomsday (2026) 2457272 plakat
+  King (2026 film) (2026) 2372231 plakat
+  Werwulf (2026) 1768835 plakat
+  Irandu Vaanam (0) 1000869 plakat
+  Dune: Part Three (2026) 1000430 plakat
+  The Further Mis-Adventures of Cliff Booth (2026) 923522 plakat
+  Aakasamlo Oka Tara (0) 785383 plakat
+  Jumanji: Open World (2026) 575073 plakat
+  Spider-Man: Brand New Day (2026) 401626 plakat
+  Ray Gunn (2026) 356530 plakat
+  The Hunger Games: Sunrise on the Reaping (2026) 315946 plakat
+  Verity (film) (2026) 311998 plakat
+  Hail Mary (2026 film) (2026) 294348 BREZ plakata
+  The Odyssey (2026 film) (2026) 292405 plakat
+  Ramayana (2026 film) (2026) 285222 plakat
+  You Can See Everything (2026) 272360 plakat
+  Mr. Irrelevant (film) (2026) 198685 plakat
+  Heart of the Beast (2026) 188948 plakat
+  Obsession (2025 film) (2025) 187690 plakat
+  Digger (2026 film) (2026) 179742 plakat
+  The Debut (2026 film) (2026) 174035 plakat
+  Project Hail Mary (film) (2026) 164600 plakat
+  Eetha (2026) 160572 plakat
+  Athimanoharam (2026) 155099 plakat
+  The Invite (2026) 152981 plakat
+[  80s] svet series:
+  Harry Potter (TV series) (2026) 1829948 BREZ plakata
+  Goliath (TV series) (2016) 278362 BREZ plakata
+  Emily in Paris (2020) 245983 BREZ plakata
+  From (TV series) (2022) 199403 BREZ plakata
+  The Body (TV series) (2026) 153196 plakat
+  Nocturne (TV series) (2026) 144706 plakat
+  The Gilded Age (TV series) (2022) 134452 BREZ plakata
+  Dexter: Resurrection (2025) 124052 BREZ plakata
+  Only Murders in the Building (2021) 109344 BREZ plakata
+  Frisco King (2026) 104987 BREZ plakata
+  The Other Bennet Sister (2026) 100190 plakat
+  The Hunting Wives (2025) 98592 BREZ plakata
+  Slow Horses (2022) 98493 BREZ plakata
+  Yellowjackets (TV series) (2021) 96589 BREZ plakata
+  Call the Midwife: Sisters in Arms (2026) 85787 BREZ plakata
+  Doctor Foster (TV series) (2015) 85350 BREZ plakata
+  Tulsa King (2022) 82047 BREZ plakata
+  SAS: Rogue Heroes (0) 81024 plakat
+  A Tale of Two Cities (2026 TV series) (2026) 80843 BREZ plakata
+  East of Eden (2026 miniseries) (2026) 76212 plakat
+  Pride and Prejudice (2026 TV series) (2026) 71027 plakat
+  Unaccustomed Earth (TV series) (2026) 70266 plakat
+  The Pitt (2025) 69712 BREZ plakata
+  Strike (TV series) (2017) 67489 BREZ plakata
+  The Rookie (2018) 63233 BREZ plakata
+[  80s] filmi s plakatom: 26760 / 30981, z opisom: 30966, s slovenskim opisom: 1052
+[  80s] z Metacritic: 9691, z Rotten Tomatoes: 17041, z oskarjem: 938, z dolžino: 29074, s temo: 7565
+[  80s] vzorec Dune: Part Two {"q": "109228991", "tv": false, "imdb": "15239678", "year": 2024, "links": 58, "en": "Dune: Part Two", "sl": "Dune: Peščeni planet, 2. del", "genres": ["471839", "188473", "319221", "2973181", "652256"], "dirs": ["548823"], "writers": ["6271612", "548823", "942932"], "cast": ["19877770", "189489", "4947838", "134895", "208667", "22277803", "185051", "41396", "469954", "44158", "231096", "3491566", "234679", "20882479", "40571737", "4809088", "106890375"], "series": ["109300883"], "countries": ["30", "16", "878", "28"], "langs": ["1860"], "poster": "en/5/52/Dune_Part_Two_poster.jpeg", "subjects": ["124734", "51626", "216774", "467033"], "basedon": ["190192"], "places": ["940030"], "periods": 
+[  80s] vzorec Oppenheimer (film) {"q": "108839994", "tv": false, "imdb": "15398776", "year": 2023, "links": 82, "en": "Oppenheimer (film)", "sl": "Oppenheimer", "genres": ["17013749", "645928", "2484376", "652256", "130232"], "dirs": ["25191"], "writers": ["25191"], "cast": ["202589", "165219", "175535", "193517", "22277803", "375590", "43676009", "303957", "860876", "1139078", "318249", "64840837", "1189113", "356086", "317024", "55294", "16203767", "402764", "262162", "316231"], "series": [], "countries": ["30", "145"], "langs": ["1860"], "poster": "en/4/4a/Oppenheimer_%28film%29.jpg", "subjects": ["132537", "207066", "8016240", "650051", "127050", "7098557"], "basedon": ["4744748"], "places": ["35794", "27832090", "61"],
+[  80s] vzorec Parasite (2019 film) {"q": "61448040", "tv": false, "imdb": "6751668", "year": 2019, "links": 83, "en": "Parasite (2019 film)", "sl": "Parazit (film, 2019)", "genres": ["859369", "53094", "2484376"], "dirs": ["495980"], "writers": ["495980", "81911860"], "cast": ["484400", "489681", "626347", "55733858", "492701", "18700040", "16177322", "21710318", "24867395", "5116234", "105706491", "85306794"], "series": [], "countries": ["884"], "langs": ["9176"], "poster": "en/5/53/Parasite_%282019_film%29.png", "subjects": [], "basedon": [], "places": ["884"], "periods": [], "composers": ["19941076"], "dops": ["61057522"], "mc": "97", "rt": "99", "wins": "2", "noms": "2", "bestpic": "1", "fest": "1", "dur": "132", "slw": "
+[  80s] vzorec The Godfather {"q": "47703", "tv": false, "imdb": "0068646", "year": 1972, "links": 133, "en": "The Godfather", "sl": "Boter", "genres": ["652256", "7444356", "959790", "130232", "113485322", "17013749"], "dirs": ["56094"], "writers": ["182870", "56094"], "cast": ["34012", "41163", "95043", "464714", "171736", "323166", "296177", "102642", "108622", "318220", "558492", "1622732", "3694232", "380872", "946196", "3809461", "1352034", "734043", "975161", "3811107"], "series": ["3225260"], "countries": ["30", "38"], "langs": ["1860", "652"], "poster": "en/1/1c/Godfather_ver1.jpg", "subjects": ["46952"], "basedon": ["243556"], "places": ["60", "65"], "periods": ["36297", "36561", "6927"], "composers": ["214665
+[  80s] filmov leta 1999 : 347
+[  80s] filmov leta 2010 : 538
+[  80s] filmov leta 2026 : 792
